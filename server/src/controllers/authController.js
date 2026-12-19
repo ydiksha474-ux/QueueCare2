@@ -10,7 +10,7 @@ import { AppError } from '../utils/AppError.js';
 
 const refreshCookieOptions = {
   httpOnly: true,
-  sameSite: 'lax',
+  sameSite: env.nodeEnv === 'production' ? 'none' : 'lax',
   secure: env.nodeEnv === 'production',
   maxAge: 7 * 24 * 60 * 60 * 1000,
 };
@@ -59,7 +59,7 @@ export async function refresh(req, res, next) {
 export function logout(_req, res) {
   res.clearCookie('refreshToken', {
     httpOnly: true,
-    sameSite: 'lax',
+    sameSite: env.nodeEnv === 'production' ? 'none' : 'lax',
     secure: env.nodeEnv === 'production',
   });
   res.json({ success: true, message: 'Logged out.' });
